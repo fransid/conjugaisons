@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Exercice de Sid KHALIFA - Les temps du passé (CM2)</title>
+<style>
+  :root {
+    --beige: #F5E7D0;
+    --beige-light: #FBF3E2;
+    --beige-dark: #E8D3AD;
+    --grenat: #6B1E2E;
+    --grenat-dark: #4A0F1E;
+    --grenat-light: #8B2E3F;
+    --ok: #1F7A3A;
+    --ok-bg: #D9F3E0;
+    --ko: #B2162A;
+    --ko-bg: #FADADC;
+    --ink: #2A1210;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', 'Palatino Linotype', serif;
+    background: var(--beige);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 10% 5%, rgba(107,30,46,0.08) 0, transparent 40%),
+      radial-gradient(circle at 90% 95%, rgba(107,30,46,0.10) 0, transparent 45%);
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+  header.topbar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px 26px;
+    background: linear-gradient(135deg, var(--grenat) 0%, var(--grenat-dark) 100%);
+    color: var(--beige-light);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(74,15,30,0.35);
+    border: 2px solid var(--grenat-dark);
+  }
+  header.topbar .logo {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 10px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+  }
+  header.topbar h1 {
+    margin: 0 0 4px;
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+  }
+  header.topbar .subtitle {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.92;
+    font-style: italic;
+  }
+  header.topbar .author {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--beige-dark);
+  }
+
+  .intro {
+    margin: 26px 0;
+    padding: 18px 22px;
+    background: var(--beige-light);
+    border-left: 6px solid var(--grenat);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  .intro strong { color: var(--grenat-dark); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+  .legend span {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  .legend .pc { background: #E9D5B0; color: var(--grenat-dark); border: 1px solid var(--grenat); }
+  .legend .imp { background: #D7B89A; color: var(--grenat-dark); border: 1px solid var(--grenat); }
+  .legend .ps { background: #C9A07A; color: var(--grenat-dark); border: 1px solid var(--grenat); }
+
+  .question {
+    background: var(--beige-light);
+    border: 2px solid var(--beige-dark);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(107,30,46,0.08);
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+  .question:hover {
+    box-shadow: 0 6px 16px rgba(107,30,46,0.15);
+    border-color: var(--grenat-light);
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    background: var(--grenat);
+    color: var(--beige-light);
+    padding: 4px 12px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  .q-tag {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 14px;
+    background: var(--beige-dark);
+    color: var(--grenat-dark);
+    font-weight: bold;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    margin: 8px 0 12px;
+    color: var(--ink);
+  }
+
+  input[type="text"] {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 7px 12px;
+    border: 2px solid var(--grenat);
+    border-radius: 6px;
+    background: #fff;
+    min-width: 180px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  input[type="text"]:focus { border-color: var(--grenat-dark); background: #FFFDF8; }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border: 2px solid var(--beige-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .options label:hover { background: #FFFDF8; border-color: var(--grenat-light); }
+  .options input[type="radio"] { accent-color: var(--grenat); }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .correct { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+  .incorrect { background: var(--ko-bg); color: var(--ko); border: 1px solid var(--ko); }
+
+  input.correct, label.correct {
+    background: var(--ok-bg) !important;
+    border-color: var(--ok) !important;
+    color: var(--ok) !important;
+  }
+  input.incorrect, label.incorrect {
+    background: var(--ko-bg) !important;
+    border-color: var(--ko) !important;
+    color: var(--ko) !important;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+    justify-content: center;
+  }
+  button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform .15s ease, box-shadow .2s ease, background .2s;
+    box-shadow: 0 4px 10px rgba(74,15,30,0.25);
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(74,15,30,0.35); }
+  button:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: var(--grenat);
+    color: var(--beige-light);
+  }
+  .btn-primary:hover { background: var(--grenat-dark); }
+  .btn-secondary {
+    background: var(--beige-dark);
+    color: var(--grenat-dark);
+    border: 2px solid var(--grenat);
+  }
+  .btn-secondary:hover { background: var(--beige); }
+  .btn-download {
+    background: #2F5D3A;
+    color: #fff;
+  }
+  .btn-download:hover { background: #1F4A28; }
+  .btn-reset {
+    background: transparent;
+    color: var(--grenat-dark);
+    border: 2px dashed var(--grenat);
+  }
+  .btn-reset:hover { background: var(--beige-dark); }
+
+  .score-box {
+    margin: 26px 0 10px;
+    padding: 18px 22px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--grenat);
+    color: var(--beige-light);
+    border-radius: 12px;
+    display: none;
+  }
+  .score-box.show { display: block; }
+  .score-box .percent { font-size: 1.6rem; display: block; margin-top: 6px; }
+
+  .correction {
+    margin-top: 30px;
+    padding: 22px 26px;
+    background: var(--beige-light);
+    border: 2px solid var(--grenat);
+    border-radius: 12px;
+    display: none;
+  }
+  .correction.show { display: block; }
+  .correction h2 {
+    margin: 0 0 14px;
+    color: var(--grenat-dark);
+    border-bottom: 2px solid var(--grenat);
+    padding-bottom: 8px;
+  }
+  .correction .item {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--beige-dark);
+  }
+  .correction .item:last-child { border-bottom: none; }
+  .correction .item .qnum {
+    color: var(--grenat);
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .correction .answer {
+    color: var(--ok);
+    font-weight: bold;
+  }
+  .correction .explain {
+    margin-top: 4px;
+    font-style: italic;
+    color: #4A2A22;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--grenat-dark);
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  @media (max-width: 620px) {
+    header.topbar { flex-direction: column; text-align: center; }
+    header.topbar h1 { font-size: 1.5rem; }
+    input[type="text"] { min-width: 140px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <img class="logo" src="https://customer-assets.emergentagent.com/job_a6b6e1b5-4785-4679-9489-d4d55172a796/artifacts/4o49v6d9_logo%20design.jpg" alt="Logo FranSid" />
+    <div>
+      <h1>Les temps du passé</h1>
+      <p class="subtitle">Passé composé &middot; Imparfait &middot; Passé simple</p>
+      <p class="author">Exercice de Sid KHALIFA &mdash; Niveau CM2</p>
+    </div>
+  </header>
+
+  <div class="intro">
+    <strong>Consigne :</strong> Pour chaque question, choisis la bonne réponse ou écris la forme correcte du verbe entre parenthèses. Les bonnes réponses apparaîtront en <span style="color:var(--ok);font-weight:bold">vert</span>, et les mauvaises en <span style="color:var(--ko);font-weight:bold">rouge</span>. À la fin, clique sur « Voir le corrigé » pour toutes les explications.
+  </div>
+
+  <div class="legend">
+    <span class="pc">PC = Passé composé</span>
+    <span class="imp">IMP = Imparfait</span>
+    <span class="ps">PS = Passé simple</span>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="score-box" id="scoreBox">
+    <span>Ton score</span>
+    <span class="percent" id="scoreText">0 / 20</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" id="btnCheck">Corriger mes réponses</button>
+    <button class="btn-secondary" id="btnShowCorrection">Voir le corrigé avec explications</button>
+    <button class="btn-reset" id="btnReset">Recommencer</button>
+    <a class="btn-download" id="btnDownload"
+       href="exercice-temps-passe.html"
+       download="exercice-temps-passe-Sid-KHALIFA.html"
+       style="text-decoration:none;display:inline-block;">Télécharger l'exercice (.html)</a>
+  </div>
+
+  <div class="correction" id="correction">
+    <h2>Corrigé détaillé &amp; explications</h2>
+    <div id="correctionBody"></div>
+  </div>
+
+  <footer>
+    &copy; Sid KHALIFA &mdash; Exercice interactif de conjugaison (CM2)
+  </footer>
+
+</div>
+
+<script>
+/* Sauvegarde du HTML original pour téléchargement (avant toute interaction) */
+const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+const questions = [
+  // ---------- PASSÉ COMPOSÉ ----------
+  { type:'qcm', tag:'PC',
+    text:'Hier, j\'___ au parc avec mes amis.',
+    options:['suis allé','allais','allai'],
+    answer:0,
+    explain:'« Hier » indique une action passée terminée : on utilise le passé composé. Avec le verbe "aller", on emploie l\'auxiliaire « être » : je suis allé.' },
+
+  { type:'fill', tag:'PC',
+    text:'Ce matin, elle ___ (manger) une pomme.',
+    answer:'a mangé',
+    accept:['a mange'],
+    explain:'« Manger » se conjugue au passé composé avec « avoir » : elle a mangé.' },
+
+  { type:'qcm', tag:'PC',
+    text:'Nous ___ nos devoirs avant le dîner.',
+    options:['avons fini','finissions','finîmes'],
+    answer:0,
+    explain:'Action ponctuelle terminée → passé composé : nous avons fini. « Finissions » = imparfait, « finîmes » = passé simple.' },
+
+  { type:'fill', tag:'PC',
+    text:'Les enfants ___ (partir) à l\'école à 8 heures.',
+    answer:'sont partis',
+    explain:'« Partir » se conjugue avec l\'auxiliaire « être » au passé composé. Le participe s\'accorde avec le sujet pluriel masculin : sont partis.' },
+
+  { type:'qcm', tag:'PC',
+    text:'Tu ___ ton cartable dans le couloir.',
+    options:['as pris','prenais','pris'],
+    answer:0,
+    explain:'Action terminée dans le passé → passé composé : tu as pris. Le participe passé de « prendre » est « pris ».' },
+
+  { type:'fill', tag:'PC',
+    text:'Vous ___ (voir) le film hier soir ?',
+    answer:'avez vu',
+    explain:'Passé composé de « voir » avec « avoir » : vous avez vu. Le participe passé est « vu ».' },
+
+  // ---------- IMPARFAIT ----------
+  { type:'qcm', tag:'IMP',
+    text:'Quand j\'étais petit, je ___ tous les jours dans le jardin.',
+    options:['ai joué','jouais','jouai'],
+    answer:1,
+    explain:'« Tous les jours » indique une habitude dans le passé → imparfait : je jouais.' },
+
+  { type:'fill', tag:'IMP',
+    text:'Autrefois, nous ___ (habiter) à Paris.',
+    answer:'habitions',
+    explain:'« Autrefois » marque une situation durable dans le passé → imparfait, 1re pers. plur. : nous habitions.' },
+
+  { type:'qcm', tag:'IMP',
+    text:'Il ___ beau ce matin-là, les oiseaux chantaient.',
+    options:['a fait','faisait','fit'],
+    answer:1,
+    explain:'Description d\'une scène passée → imparfait : il faisait beau.' },
+
+  { type:'fill', tag:'IMP',
+    text:'Quand tu étais petit, tu ___ (être) très sage.',
+    answer:'étais',
+    explain:'Description d\'un état dans le passé → imparfait du verbe « être » : tu étais.' },
+
+  { type:'qcm', tag:'IMP',
+    text:'Elles ___ souvent au marché le samedi.',
+    options:['sont allées','allaient','allèrent'],
+    answer:1,
+    explain:'« Souvent… le samedi » = habitude → imparfait : elles allaient.' },
+
+  { type:'fill', tag:'IMP',
+    text:'À 5 ans, j\'___ (avoir) un petit chat.',
+    answer:'avais',
+    explain:'Situation passée qui dure → imparfait du verbe « avoir » : j\'avais.' },
+
+  // ---------- PASSÉ SIMPLE ----------
+  { type:'qcm', tag:'PS',
+    text:'Dans le conte, le prince ___ la princesse.',
+    options:['a épousé','épousait','épousa'],
+    answer:2,
+    explain:'Dans un récit, pour une action soudaine et terminée, on emploie le passé simple : il épousa.' },
+
+  { type:'fill', tag:'PS',
+    text:'Soudain, le chevalier ___ (entrer) dans la grande salle.',
+    answer:'entra',
+    explain:'« Soudain » + récit → passé simple. « Entrer » (1er groupe) : il entra.' },
+
+  { type:'qcm', tag:'PS',
+    text:'Les héros ___ le dragon après un long combat.',
+    options:['ont vaincu','vainquaient','vainquirent'],
+    answer:2,
+    explain:'Dans un récit, action unique et terminée → passé simple : ils vainquirent.' },
+
+  { type:'fill', tag:'PS',
+    text:'La reine ___ (prendre) son épée et se leva.',
+    answer:'prit',
+    explain:'Passé simple de « prendre » à la 3e personne du singulier : elle prit.' },
+
+  { type:'qcm', tag:'PS',
+    text:'Cendrillon ___ au bal et rencontra le prince.',
+    options:['est allée','allait','alla'],
+    answer:2,
+    explain:'Récit au passé simple (il était une fois…) : elle alla.' },
+
+  // ---------- MÉLANGE ----------
+  { type:'qcm', tag:'PC+IMP',
+    text:'Je courais dans le jardin quand je ___ une belle fleur.',
+    options:['voyais','ai vu','voyait'],
+    answer:1,
+    explain:'Action qui dure (« je courais » = imparfait) + action soudaine (« j\'ai vu » = passé composé). Dans un récit ordinaire, on utilise le passé composé pour l\'action ponctuelle.' },
+
+  { type:'fill', tag:'PC',
+    text:'Nous ___ (finir, passé composé) nos devoirs à temps.',
+    answer:'avons fini',
+    explain:'Passé composé de « finir » avec « avoir » : nous avons fini.' },
+
+  { type:'qcm', tag:'?',
+    text:'À quel temps est conjuguée la forme « ils mangèrent » ?',
+    options:['Passé composé','Imparfait','Passé simple'],
+    answer:2,
+    explain:'La terminaison en « -èrent » est caractéristique du passé simple pour les verbes du 1er groupe : ils mangèrent.' }
+];
+
+/* ---- Utilitaires ---- */
+function norm(s) {
+  return (s || '')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g,' ')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,''); // enlève accents
+}
+function isCorrect(q, value) {
+  if (q.type === 'qcm') return Number(value) === q.answer;
+  if (q.type === 'fill') {
+    const v = norm(value);
+    if (!v) return false;
+    if (norm(q.answer) === v) return true;
+    if (Array.isArray(q.accept) && q.accept.some(a => norm(a) === v)) return true;
+    return false;
+  }
+  return false;
+}
+
+/* ---- Rendu des questions ---- */
+const quizEl = document.getElementById('quiz');
+questions.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.dataset.idx = i;
+
+  let inner = `
+    <div class="q-head">
+      <span class="q-num">Question ${i+1}</span>
+      <span class="q-tag">${q.tag}</span>
+    </div>
+    <div class="q-text">${q.text}</div>`;
+
+  if (q.type === 'qcm') {
+    inner += '<div class="options">';
+    q.options.forEach((opt, idx) => {
+      inner += `
+        <label data-opt="${idx}">
+          <input type="radio" name="q${i}" value="${idx}" />
+          <span>${opt}</span>
+        </label>`;
+    });
+    inner += '</div>';
+  } else {
+    inner += `<input type="text" name="q${i}" placeholder="Écris ta réponse…" autocomplete="off" spellcheck="false" />`;
+  }
+
+  inner += `<div class="feedback" id="fb${i}"></div>`;
+  div.innerHTML = inner;
+  quizEl.appendChild(div);
+});
+
+/* ---- Correction instantanée d'une question ---- */
+function checkOne(i) {
+  const q = questions[i];
+  const block = quizEl.querySelector(`.question[data-idx="${i}"]`);
+  const fb = block.querySelector('.feedback');
+
+  let value = null, visualTargets = [];
+  if (q.type === 'qcm') {
+    const checked = block.querySelector(`input[name="q${i}"]:checked`);
+    if (!checked) { fb.classList.remove('show'); return null; }
+    value = checked.value;
+    // reset labels
+    block.querySelectorAll('label').forEach(l => l.classList.remove('correct','incorrect'));
+    const lbl = block.querySelector(`label[data-opt="${value}"]`);
+    visualTargets.push(lbl);
+  } else {
+    const inp = block.querySelector('input[type="text"]');
+    if (!inp.value.trim()) { fb.classList.remove('show'); inp.classList.remove('correct','incorrect'); return null; }
+    value = inp.value;
+    visualTargets.push(inp);
+  }
+
+  const ok = isCorrect(q, value);
+  visualTargets.forEach(el => {
+    if (!el) return;
+    el.classList.remove('correct','incorrect');
+    el.classList.add(ok ? 'correct' : 'incorrect');
+  });
+
+  fb.classList.remove('correct','incorrect');
+  fb.classList.add('show', ok ? 'correct' : 'incorrect');
+  fb.textContent = ok
+    ? '✓ Bravo ! Bonne réponse.'
+    : `✗ Incorrect. La bonne réponse est : « ${q.type==='qcm' ? q.options[q.answer] : q.answer} ».`;
+
+  return ok;
+}
+
+/* Écouteurs : correction immédiate au changement */
+quizEl.addEventListener('change', (e) => {
+  const block = e.target.closest('.question');
+  if (!block) return;
+  checkOne(Number(block.dataset.idx));
+  updateScore();
+});
+quizEl.addEventListener('blur', (e) => {
+  if (e.target.matches('input[type="text"]')) {
+    const block = e.target.closest('.question');
+    checkOne(Number(block.dataset.idx));
+    updateScore();
+  }
+}, true);
+
+/* ---- Score global ---- */
+function updateScore() {
+  let good = 0, answered = 0;
+  questions.forEach((q, i) => {
+    const block = quizEl.querySelector(`.question[data-idx="${i}"]`);
+    let val = null;
+    if (q.type === 'qcm') {
+      const c = block.querySelector(`input[name="q${i}"]:checked`);
+      if (c) { answered++; val = c.value; }
+    } else {
+      const inp = block.querySelector('input[type="text"]');
+      if (inp.value.trim()) { answered++; val = inp.value; }
+    }
+    if (val !== null && isCorrect(q, val)) good++;
+  });
+  const box = document.getElementById('scoreBox');
+  const txt = document.getElementById('scoreText');
+  if (answered > 0) {
+    box.classList.add('show');
+    const pct = Math.round((good / questions.length) * 100);
+    txt.textContent = `${good} / ${questions.length}  (${pct}%)`;
+  } else {
+    box.classList.remove('show');
+  }
+}
+
+/* ---- Bouton : corriger toutes les réponses ---- */
+document.getElementById('btnCheck').addEventListener('click', () => {
+  questions.forEach((_, i) => checkOne(i));
+  updateScore();
+  document.getElementById('scoreBox').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ---- Bouton : corrigé + explications ---- */
+const correctionEl = document.getElementById('correction');
+const correctionBody = document.getElementById('correctionBody');
+questions.forEach((q, i) => {
+  const item = document.createElement('div');
+  item.className = 'item';
+  const rep = q.type === 'qcm' ? q.options[q.answer] : q.answer;
+  item.innerHTML = `
+    <div><span class="qnum">Q${i+1}.</span> ${q.text}</div>
+    <div>Réponse : <span class="answer">${rep}</span></div>
+    <div class="explain">💡 ${q.explain}</div>`;
+  correctionBody.appendChild(item);
+});
+document.getElementById('btnShowCorrection').addEventListener('click', () => {
+  correctionEl.classList.toggle('show');
+  if (correctionEl.classList.contains('show')) {
+    correctionEl.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+
+/* ---- Bouton : recommencer ---- */
+document.getElementById('btnReset').addEventListener('click', () => {
+  quizEl.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  quizEl.querySelectorAll('input[type="text"]').forEach(t => { t.value=''; t.classList.remove('correct','incorrect'); });
+  quizEl.querySelectorAll('label').forEach(l => l.classList.remove('correct','incorrect'));
+  quizEl.querySelectorAll('.feedback').forEach(f => { f.classList.remove('show','correct','incorrect'); f.textContent=''; });
+  document.getElementById('scoreBox').classList.remove('show');
+  correctionEl.classList.remove('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ---- Bouton : téléchargement du fichier HTML ----
+   Stratégie en 3 niveaux pour maximiser la compatibilité :
+   1. Lien <a href download> natif (fonctionne toujours si même origine)
+   2. Si ça échoue (ex: iframe sandbox), on tente fetch + Blob
+   3. Sinon on ouvre le fichier dans un nouvel onglet (l'utilisateur fait Ctrl+S)
+*/
+(function () {
+  const btn = document.getElementById('btnDownload');
+  btn.addEventListener('click', async function (e) {
+    // Tentative 2 : fetch + blob (si le clic natif n'a pas marché,
+    // l'utilisateur peut re-cliquer et ceci prend le relais)
+    // On n'empêche PAS le comportement natif, on le double.
+    try {
+      // délai pour laisser le navigateur gérer le download natif d'abord
+      setTimeout(async () => {
+        try {
+          const res = await fetch(window.location.href, { cache: 'no-store' });
+          if (!res.ok) throw new Error('fetch failed');
+          const html = await res.text();
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'exercice-temps-passe-Sid-KHALIFA.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        } catch (err) {
+          // Dernier recours : ouvrir dans un nouvel onglet
+          window.open(window.location.href, '_blank');
+        }
+      }, 250);
+    } catch (_) { /* ignore, le lien natif fait son travail */ }
+  });
+})();
+</script>
+</body>
+</html>
